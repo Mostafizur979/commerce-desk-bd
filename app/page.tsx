@@ -8,6 +8,7 @@ import { Screen, Window } from "./components/Screen";
 import { Steps, Switcher } from "./components/Switcher";
 import { ThemeSwitcher } from "./components/ThemeSwitcher";
 import { clients, contact, developer, faqs, modules, orderSteps, posNotes, reports, templates } from "./content";
+import technology from "./technology.json";
 import groups from "./tour/screens.json";
 
 const wrap = "mx-auto max-w-7xl px-5 lg:px-8";
@@ -52,7 +53,7 @@ export default function Home() {
             <div className="relative pb-[24%] lg:-mr-24">
               <Window src="/tour/sales/05.webp" alt="Online orders in the admin panel" sizes="(min-width: 1024px) 780px, 100vw" preload className="ml-[12%]" />
               <Window src="/tour/sales/04.webp" alt="POS screen with products, customer and cart" sizes="(min-width: 1024px) 560px, 80vw" preload className="absolute bottom-0 left-0 w-[68%]" />
-              <Image src="/screens/phone-store.webp" alt="The online store on a phone" width={780} height={1688} quality={90} sizes="200px" className="absolute bottom-[-2%] right-[10%] h-auto w-[19%] rounded-xl border-4 border-ink shadow-2xl sm:rounded-[1.3rem]" />
+              <Image src="/screens/phone-gadgets.webp" alt="The gadget store on a phone" width={780} height={1688} quality={90} sizes="200px" className="absolute bottom-[-2%] right-[10%] h-auto w-[19%] rounded-xl border-4 border-ink shadow-2xl sm:rounded-[1.3rem]" />
             </div>
           </div>
           <div className={wrap}>
@@ -191,6 +192,27 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="technology" className="border-b border-line py-20 lg:py-28">
+          <div className={wrap}>
+            <Intro title="The technology behind it">Well-known tools that other developers can read and maintain, so your system does not depend on one person.</Intro>
+            <div className="grid gap-9">
+              {technology.map((g) => (
+                <div key={g.title} className="grid gap-4 border-t border-line pt-7 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
+                  <div><h3 className="text-2xl font-bold">{g.title}</h3><p className="text-muted">{g.text}</p></div>
+                  <ul className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+                    {g.items.map((t) => (
+                      <li key={t.name} className="flex flex-col gap-2.5 rounded-xl sm:flex-row sm:items-center sm:gap-3.5 border border-line px-4 py-3.5">
+                        <svg viewBox={t.viewBox} fill={t.color} className="size-8 shrink-0" aria-hidden><path d={t.d} /></svg>
+                        <span className="leading-snug"><b className="block font-semibold">{t.name}</b><span className="text-base text-muted">{t.use}</span></span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="developer" className="py-20 lg:py-28">
           <div className={`${wrap} grid items-center gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16`}>
             <div className="max-w-sm overflow-hidden rounded-2xl bg-gradient-to-b from-mint/60 to-sun/40 px-4 pt-8">
@@ -201,7 +223,6 @@ export default function Home() {
               <p className={`${h2} mt-1 font-bold leading-tight tracking-tight`}>{developer.name}</p>
               <p className="mt-2 text-xl font-semibold text-brand">{developer.title}, {developer.location}</p>
               <p className="mt-5 max-w-2xl text-xl text-muted">{developer.about}</p>
-              <p className="mt-5 max-w-2xl text-muted"><span className="font-semibold text-ink">Built with</span> {developer.stack.join(", ")}</p>
               <div className="mt-8 flex flex-wrap gap-3 font-semibold">
                 <a href={developer.portfolio} className="rounded-lg bg-brand px-6 py-3 text-white hover:bg-deep">View portfolio</a>
                 <a href={developer.linkedin} className="rounded-lg border border-line px-6 py-3 hover:border-brand">LinkedIn</a>

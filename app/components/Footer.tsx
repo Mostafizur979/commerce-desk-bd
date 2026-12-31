@@ -3,7 +3,7 @@ import { contact, developer, templates } from "../content";
 import { Logo } from "./Logo";
 
 const columns: [string, [string, string][]][] = [
-  ["Product", [["Features", "/#features"], ["POS billing", "/#pos"], ["How it works", "/#order"], ["Themes", "/#themes"], ["FAQ", "/#faq"]]],
+  ["Product", [["Features", "/#features"], ["POS billing", "/#pos"], ["How it works", "/#order"], ["Themes", "/#themes"], ["Technology", "/#technology"], ["FAQ", "/#faq"]]],
   ["Stores", templates.map((t) => [t.title, `/tour#${t.tour}`])],
   ["Admin panel", [["Sales and orders", "/tour#sales"], ["Products and stock", "/tour#products"], ["People and accounts", "/tour#business"], ["Settings", "/tour#settings"]]],
 ];

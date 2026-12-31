@@ -8,7 +8,6 @@ export const developer = {
   location: "Dhaka, Bangladesh",
   photo: "/developer.png",
   about: "Designed and built Commerce Desk BD from the front end to the back end and deployment. When you call or write, you reach the person who wrote the system.",
-  stack: ["Next.js", "TypeScript", "Tailwind CSS", "Django", "REST API", "MySQL", "AWS S3"],
   portfolio: "https://mostafizur-rahman-naeem.vercel.app/",
   linkedin: "https://www.linkedin.com/in/mostafizur-rahman-206ba722b/",
   github: "https://github.com/Mostafizur979",
