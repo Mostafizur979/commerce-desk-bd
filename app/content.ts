@@ -1,5 +1,5 @@
 // All text and contact details of the site live here.
-export const contact = { phone: "+880 1767-820520", tel: "+8801767820520", whatsapp: "8801767820520", email: "mostafizur129055@gmail.com" };
+export const contact = { phone: "+880 1331199931", tel: "+8801331199931", whatsapp: "8801767820520", email: "mostafizur129055@gmail.com" };
 
 /** Shown in "Designed and developed by" and the footer. Same facts as the portfolio. */
 export const developer = {
