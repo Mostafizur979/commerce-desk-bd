@@ -1,0 +1,1 @@
+{ "version": "0.0.1", "configurations": [{ "name": "commerce-desk", "runtimeExecutable": "npx", "runtimeArgs": ["next", "dev", "-p", "3010"], "port": 3010 }] }

@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // 90 is for screenshots, where small interface text must stay sharp.
+  images: { qualities: [75, 90] },
   experimental: {
     agentFeedback: true,
   },

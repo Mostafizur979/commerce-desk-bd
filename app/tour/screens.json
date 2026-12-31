@@ -1,0 +1,576 @@
+[
+  {
+    "id": "themes",
+    "title": "Themes",
+    "text": "One system, many looks. Colors and fonts are changed from settings.",
+    "shots": [
+      {
+        "src": "/tour/themes/01.webp",
+        "title": "One store in four themes"
+      },
+      {
+        "src": "/tour/themes/02.webp",
+        "title": "The admin panel in four themes"
+      },
+      {
+        "src": "/tour/themes/03.webp",
+        "title": "Store theme editor with live preview"
+      },
+      {
+        "src": "/tour/themes/04.webp",
+        "title": "Admin theme editor"
+      },
+      {
+        "src": "/tour/themes/05.webp",
+        "title": "Store in violet"
+      },
+      {
+        "src": "/tour/themes/06.webp",
+        "title": "Store in dark"
+      },
+      {
+        "src": "/tour/themes/07.webp",
+        "title": "Admin in blue"
+      },
+      {
+        "src": "/tour/themes/08.webp",
+        "title": "Admin in dark"
+      },
+      {
+        "src": "/tour/themes/09.webp",
+        "title": "Admin in Arabic, right to left"
+      },
+      {
+        "src": "/tour/themes/10.webp",
+        "title": "Store in Bangla"
+      }
+    ]
+  },
+  {
+    "id": "gadget-store",
+    "title": "Gadget store",
+    "text": "For phones, laptops and accessories.",
+    "shots": [
+      {
+        "src": "/tour/gadget-store/01.webp",
+        "title": "Home page"
+      },
+      {
+        "src": "/tour/gadget-store/02.webp",
+        "title": "Home page, products"
+      },
+      {
+        "src": "/tour/gadget-store/03.webp",
+        "title": "Home page, more sections"
+      },
+      {
+        "src": "/tour/gadget-store/04.webp",
+        "title": "Category page with filters"
+      },
+      {
+        "src": "/tour/gadget-store/05.webp",
+        "title": "Product page"
+      },
+      {
+        "src": "/tour/gadget-store/06.webp",
+        "title": "Product details and related items"
+      },
+      {
+        "src": "/tour/gadget-store/07.webp",
+        "title": "Cart"
+      },
+      {
+        "src": "/tour/gadget-store/08.webp",
+        "title": "Checkout"
+      },
+      {
+        "src": "/tour/gadget-store/09.webp",
+        "title": "Order confirmation"
+      },
+      {
+        "src": "/tour/gadget-store/10.webp",
+        "title": "Order tracking"
+      },
+      {
+        "src": "/tour/gadget-store/11.webp",
+        "title": "Sign in"
+      },
+      {
+        "src": "/tour/gadget-store/12.webp",
+        "title": "Sign up"
+      },
+      {
+        "src": "/tour/gadget-store/13.webp",
+        "title": "Information page"
+      },
+      {
+        "src": "/tour/gadget-store/14.webp",
+        "title": "On a phone"
+      }
+    ]
+  },
+  {
+    "id": "grocery-store",
+    "title": "Grocery store",
+    "text": "For food, spices and daily goods sold by weight.",
+    "shots": [
+      {
+        "src": "/tour/grocery-store/01.webp",
+        "title": "Home page"
+      },
+      {
+        "src": "/tour/grocery-store/02.webp",
+        "title": "Home page, products"
+      },
+      {
+        "src": "/tour/grocery-store/03.webp",
+        "title": "Home page, more sections"
+      },
+      {
+        "src": "/tour/grocery-store/04.webp",
+        "title": "Category page with filters"
+      },
+      {
+        "src": "/tour/grocery-store/05.webp",
+        "title": "Product page"
+      },
+      {
+        "src": "/tour/grocery-store/06.webp",
+        "title": "Product details and related items"
+      },
+      {
+        "src": "/tour/grocery-store/07.webp",
+        "title": "Cart"
+      },
+      {
+        "src": "/tour/grocery-store/08.webp",
+        "title": "Checkout"
+      },
+      {
+        "src": "/tour/grocery-store/09.webp",
+        "title": "Order confirmation"
+      },
+      {
+        "src": "/tour/grocery-store/10.webp",
+        "title": "Order tracking"
+      },
+      {
+        "src": "/tour/grocery-store/11.webp",
+        "title": "Sign in"
+      },
+      {
+        "src": "/tour/grocery-store/12.webp",
+        "title": "Sign up"
+      },
+      {
+        "src": "/tour/grocery-store/13.webp",
+        "title": "Information page"
+      },
+      {
+        "src": "/tour/grocery-store/14.webp",
+        "title": "On a phone"
+      }
+    ]
+  },
+  {
+    "id": "marketplace",
+    "title": "Marketplace",
+    "text": "For a wide catalogue across many categories.",
+    "shots": [
+      {
+        "src": "/tour/marketplace/01.webp",
+        "title": "Home page"
+      },
+      {
+        "src": "/tour/marketplace/02.webp",
+        "title": "Home page, products"
+      },
+      {
+        "src": "/tour/marketplace/03.webp",
+        "title": "Home page, more sections"
+      },
+      {
+        "src": "/tour/marketplace/04.webp",
+        "title": "Category page with filters"
+      },
+      {
+        "src": "/tour/marketplace/05.webp",
+        "title": "Product page"
+      },
+      {
+        "src": "/tour/marketplace/06.webp",
+        "title": "Product details and related items"
+      },
+      {
+        "src": "/tour/marketplace/07.webp",
+        "title": "Cart"
+      },
+      {
+        "src": "/tour/marketplace/08.webp",
+        "title": "Checkout"
+      },
+      {
+        "src": "/tour/marketplace/09.webp",
+        "title": "Order confirmation"
+      },
+      {
+        "src": "/tour/marketplace/10.webp",
+        "title": "Order tracking"
+      },
+      {
+        "src": "/tour/marketplace/11.webp",
+        "title": "Sign in"
+      },
+      {
+        "src": "/tour/marketplace/12.webp",
+        "title": "Sign up"
+      },
+      {
+        "src": "/tour/marketplace/13.webp",
+        "title": "Information page"
+      },
+      {
+        "src": "/tour/marketplace/14.webp",
+        "title": "On a phone"
+      }
+    ]
+  },
+  {
+    "id": "clothing-store",
+    "title": "Clothing store",
+    "text": "For fashion, shoes and bags, with sizes.",
+    "shots": [
+      {
+        "src": "/tour/clothing-store/01.webp",
+        "title": "Home page"
+      },
+      {
+        "src": "/tour/clothing-store/02.webp",
+        "title": "Home page, products"
+      },
+      {
+        "src": "/tour/clothing-store/03.webp",
+        "title": "Home page, more sections"
+      },
+      {
+        "src": "/tour/clothing-store/04.webp",
+        "title": "Category page with filters"
+      },
+      {
+        "src": "/tour/clothing-store/05.webp",
+        "title": "Product page"
+      },
+      {
+        "src": "/tour/clothing-store/06.webp",
+        "title": "Product details and related items"
+      },
+      {
+        "src": "/tour/clothing-store/07.webp",
+        "title": "Cart"
+      },
+      {
+        "src": "/tour/clothing-store/08.webp",
+        "title": "Checkout"
+      },
+      {
+        "src": "/tour/clothing-store/09.webp",
+        "title": "Order confirmation"
+      },
+      {
+        "src": "/tour/clothing-store/10.webp",
+        "title": "Order tracking"
+      },
+      {
+        "src": "/tour/clothing-store/11.webp",
+        "title": "Sign in"
+      },
+      {
+        "src": "/tour/clothing-store/12.webp",
+        "title": "Sign up"
+      },
+      {
+        "src": "/tour/clothing-store/13.webp",
+        "title": "Information page"
+      },
+      {
+        "src": "/tour/clothing-store/14.webp",
+        "title": "On a phone"
+      }
+    ]
+  },
+  {
+    "id": "plant-nursery",
+    "title": "Plant nursery",
+    "text": "For saplings, flowers and indoor plants.",
+    "shots": [
+      {
+        "src": "/tour/plant-nursery/01.webp",
+        "title": "Home page"
+      },
+      {
+        "src": "/tour/plant-nursery/02.webp",
+        "title": "Home page, products"
+      },
+      {
+        "src": "/tour/plant-nursery/03.webp",
+        "title": "Home page, more sections"
+      },
+      {
+        "src": "/tour/plant-nursery/04.webp",
+        "title": "Category page with filters"
+      },
+      {
+        "src": "/tour/plant-nursery/05.webp",
+        "title": "Product page"
+      },
+      {
+        "src": "/tour/plant-nursery/06.webp",
+        "title": "Product details and related items"
+      },
+      {
+        "src": "/tour/plant-nursery/07.webp",
+        "title": "Cart"
+      },
+      {
+        "src": "/tour/plant-nursery/08.webp",
+        "title": "Checkout"
+      },
+      {
+        "src": "/tour/plant-nursery/09.webp",
+        "title": "Order confirmation"
+      },
+      {
+        "src": "/tour/plant-nursery/10.webp",
+        "title": "Order tracking"
+      },
+      {
+        "src": "/tour/plant-nursery/11.webp",
+        "title": "Sign in"
+      },
+      {
+        "src": "/tour/plant-nursery/12.webp",
+        "title": "Sign up"
+      },
+      {
+        "src": "/tour/plant-nursery/13.webp",
+        "title": "Information page"
+      },
+      {
+        "src": "/tour/plant-nursery/14.webp",
+        "title": "On a phone"
+      }
+    ]
+  },
+  {
+    "id": "sales",
+    "title": "Admin: sales and orders",
+    "text": "From the counter and the website to a closed invoice.",
+    "shots": [
+      {
+        "src": "/tour/sales/01.webp",
+        "title": "Dashboard"
+      },
+      {
+        "src": "/tour/sales/02.webp",
+        "title": "Invoices"
+      },
+      {
+        "src": "/tour/sales/03.webp",
+        "title": "New invoice"
+      },
+      {
+        "src": "/tour/sales/04.webp",
+        "title": "POS billing"
+      },
+      {
+        "src": "/tour/sales/05.webp",
+        "title": "Online orders"
+      },
+      {
+        "src": "/tour/sales/06.webp",
+        "title": "Invoice closing"
+      },
+      {
+        "src": "/tour/sales/07.webp",
+        "title": "Order list"
+      },
+      {
+        "src": "/tour/sales/08.webp",
+        "title": "New order"
+      }
+    ]
+  },
+  {
+    "id": "products",
+    "title": "Admin: products and stock",
+    "text": "Your catalogue, purchases and what is left on the shelf.",
+    "shots": [
+      {
+        "src": "/tour/products/01.webp",
+        "title": "Products"
+      },
+      {
+        "src": "/tour/products/02.webp",
+        "title": "Edit a product"
+      },
+      {
+        "src": "/tour/products/03.webp",
+        "title": "Product details"
+      },
+      {
+        "src": "/tour/products/04.webp",
+        "title": "Categories"
+      },
+      {
+        "src": "/tour/products/05.webp",
+        "title": "Edit a category"
+      },
+      {
+        "src": "/tour/products/06.webp",
+        "title": "Sub-categories"
+      },
+      {
+        "src": "/tour/products/07.webp",
+        "title": "Edit a sub-category"
+      },
+      {
+        "src": "/tour/products/08.webp",
+        "title": "Variations"
+      },
+      {
+        "src": "/tour/products/09.webp",
+        "title": "Edit a variation"
+      },
+      {
+        "src": "/tour/products/10.webp",
+        "title": "Purchases"
+      },
+      {
+        "src": "/tour/products/11.webp",
+        "title": "New purchase"
+      },
+      {
+        "src": "/tour/products/12.webp",
+        "title": "Suppliers"
+      },
+      {
+        "src": "/tour/products/13.webp",
+        "title": "Stock report"
+      }
+    ]
+  },
+  {
+    "id": "business",
+    "title": "Admin: people, accounts and reports",
+    "text": "Customers, staff, money and couriers.",
+    "shots": [
+      {
+        "src": "/tour/business/01.webp",
+        "title": "Customers"
+      },
+      {
+        "src": "/tour/business/02.webp",
+        "title": "Employees"
+      },
+      {
+        "src": "/tour/business/03.webp",
+        "title": "Employee details"
+      },
+      {
+        "src": "/tour/business/04.webp",
+        "title": "Departments"
+      },
+      {
+        "src": "/tour/business/05.webp",
+        "title": "Designations"
+      },
+      {
+        "src": "/tour/business/06.webp",
+        "title": "Accounts"
+      },
+      {
+        "src": "/tour/business/07.webp",
+        "title": "Journal vouchers"
+      },
+      {
+        "src": "/tour/business/08.webp",
+        "title": "Receive cash"
+      },
+      {
+        "src": "/tour/business/09.webp",
+        "title": "Collect from a courier"
+      },
+      {
+        "src": "/tour/business/10.webp",
+        "title": "Courier dues report"
+      },
+      {
+        "src": "/tour/business/11.webp",
+        "title": "Visitor report"
+      },
+      {
+        "src": "/tour/business/12.webp",
+        "title": "Couriers"
+      },
+      {
+        "src": "/tour/business/13.webp",
+        "title": "Assign screens to a user"
+      }
+    ]
+  },
+  {
+    "id": "settings",
+    "title": "Admin: settings",
+    "text": "Everything you can change without a developer.",
+    "shots": [
+      {
+        "src": "/tour/settings/01.webp",
+        "title": "Modules"
+      },
+      {
+        "src": "/tour/settings/02.webp",
+        "title": "New module"
+      },
+      {
+        "src": "/tour/settings/03.webp",
+        "title": "System status"
+      },
+      {
+        "src": "/tour/settings/04.webp",
+        "title": "Policy pages"
+      },
+      {
+        "src": "/tour/settings/05.webp",
+        "title": "Company details"
+      },
+      {
+        "src": "/tour/settings/06.webp",
+        "title": "Integrations"
+      },
+      {
+        "src": "/tour/settings/07.webp",
+        "title": "Number prefixes"
+      },
+      {
+        "src": "/tour/settings/08.webp",
+        "title": "Banners and sliders"
+      },
+      {
+        "src": "/tour/settings/09.webp",
+        "title": "Shipping charges"
+      },
+      {
+        "src": "/tour/settings/10.webp",
+        "title": "Home page products"
+      },
+      {
+        "src": "/tour/settings/11.webp",
+        "title": "Admin sign in"
+      },
+      {
+        "src": "/tour/settings/12.webp",
+        "title": "Admin sign up"
+      }
+    ]
+  }
+]

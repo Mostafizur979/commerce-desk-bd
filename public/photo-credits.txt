@@ -1,0 +1,29 @@
+# Photo credits
+
+The shops, people, orders and prices in these screenshots are demo data.
+
+Grocery photos from Wikimedia Commons, cropped:
+
+- [Food Fair (2025) 11.jpg](https://commons.wikimedia.org/wiki/File:Food_Fair_(2025)_11.jpg), Gpkp, CC BY-SA 4.0
+- [Oliven V1.jpg](https://commons.wikimedia.org/wiki/File:Oliven_V1.jpg), Poyraz 72, CC BY-SA 4.0
+- [Coconut and oil.jpg](https://commons.wikimedia.org/wiki/File:Coconut_and_oil.jpg), Phu Thinh Co, CC BY-SA 2.0
+- [Cinnamomum verum spices.jpg](https://commons.wikimedia.org/wiki/File:Cinnamomum_verum_spices.jpg), Simon A. Eugster, CC BY-SA 3.0
+- [02017 0119 Kardamom, Winter in den Beskiden.jpg](https://commons.wikimedia.org/wiki/File:02017_0119_Kardamom%2C_Winter_in_den_Beskiden.jpg), Silar, CC BY-SA 4.0
+- [Almonds - in shell, shell cracked open, shelled, blanched.jpg](https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell%2C_shell_cracked_open%2C_shelled%2C_blanched.jpg), Ivar Leidus, CC BY-SA 4.0
+- [Walnuts - whole and open with halved kernel.jpg](https://commons.wikimedia.org/wiki/File:Walnuts_-_whole_and_open_with_halved_kernel.jpg), Ivar Leidus, CC BY-SA 4.0
+- [Pistachio vera.jpg](https://commons.wikimedia.org/wiki/File:Pistachio_vera.jpg), THOR, CC BY 2.0
+- [Raisins 01.jpg](https://commons.wikimedia.org/wiki/File:Raisins_01.jpg), Paweł Kuźniar (Jojo_1, Jojo), CC BY-SA 3.0
+- [Cup of black tea.JPG](https://commons.wikimedia.org/wiki/File:Cup_of_black_tea.JPG), AntanO, CC BY-SA 4.0
+- [Khyma and Basmati rice.jpg](https://commons.wikimedia.org/wiki/File:Khyma_and_Basmati_rice.jpg), nagualdesign, CC BY-SA 3.0
+- [3 types of lentil.jpg](https://commons.wikimedia.org/wiki/File:3_types_of_lentil.jpg), User:Justinc, CC BY-SA 2.0
+- [Chilli pickle in a plate 2.jpg](https://commons.wikimedia.org/wiki/File:Chilli_pickle_in_a_plate_2.jpg), Suyash.dwivedi, CC BY-SA 4.0
+- [Świeży daktyle odmiany MEDJOOL.jpg](https://commons.wikimedia.org/wiki/File:%C5%9Awie%C5%BCy_daktyle_odmiany_MEDJOOL.jpg), ORGANIChouse, CC BY-SA 4.0
+- [Dattes deglet from Biskra.jpg](https://commons.wikimedia.org/wiki/File:Dattes_deglet_from_Biskra.jpg), M. Dhifallah, CC BY-SA 3.0
+- [Sa-indian-gud.jpg](https://commons.wikimedia.org/wiki/File:Sa-indian-gud.jpg), Sanjay ach, CC BY-SA 3.0
+- [Soy powder.jpg](https://commons.wikimedia.org/wiki/File:Soy_powder.jpg), Tiia Monto, CC BY-SA 3.0
+- [Reis - Sorte C voll.jpg](https://commons.wikimedia.org/wiki/File:Reis_-_Sorte_C_voll.jpg), author on the file page, CC BY-SA 2.0 de
+- [Garammasalaphoto.jpg](https://commons.wikimedia.org/wiki/File:Garammasalaphoto.jpg), Badagnani, CC BY 3.0
+
+Other grocery photos are CC0 or public domain, from Wikimedia Commons.
+Plant photos are CC0, from iNaturalist.
+Gadget, clothing and general product images are from DummyJSON (https://dummyjson.com).
