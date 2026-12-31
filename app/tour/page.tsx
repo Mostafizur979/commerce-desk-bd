@@ -17,12 +17,13 @@ export default function Tour() {
     <>
       <Header />
       <main id="top">
-        <section className="bg-paper pb-14 pt-12 lg:pb-20 lg:pt-16">
+        <section className="relative overflow-hidden bg-deep pb-14 pt-24 text-white lg:pb-20 lg:pt-28">
+          <div aria-hidden className="awning absolute inset-x-0 top-0 animate-unroll" />
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <h1 className="max-w-4xl text-[clamp(2.4rem,5.4vw,4.4rem)]">See every screen before you decide</h1>
-            <p className="mt-5 max-w-2xl text-xl text-muted">All {all.length} screens of the store and the admin panel, with demo products. Select one to see it full size.</p>
+            <p className="mt-5 max-w-2xl text-xl text-mint">All {all.length} screens of the store and the admin panel, with demo products. Select one to see it full size.</p>
             <nav aria-label="Screen groups" className="mt-9 flex flex-wrap gap-2.5">
-              {groups.map((g) => <a key={g.id} href={`#${g.id}`} className="rounded-lg border border-line bg-white px-4 py-2 hover:border-brand hover:text-brand">{g.title} <span className="text-muted">{g.shots.length}</span></a>)}
+              {groups.map((g) => <a key={g.id} href={`#${g.id}`} className="rounded-lg bg-white/10 px-4 py-2 transition-colors hover:bg-sun hover:text-deep">{g.title} <span className="opacity-75">{g.shots.length}</span></a>)}
             </nav>
           </div>
         </section>
@@ -38,7 +39,7 @@ export default function Tour() {
         <section className="bg-deep py-16 text-white">
           <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-5 md:flex-row md:items-center md:justify-between lg:px-8">
             <h2 className="text-[clamp(1.8rem,3.4vw,2.7rem)]">Want to see it with your products?</h2>
-            <Link href="/#contact" className="rounded-lg bg-sun px-7 py-3.5 text-lg font-semibold text-deep hover:bg-white">Get a price</Link>
+            <Link href="/#contact" className="btn btn-sun shrink-0 text-lg">Get a price</Link>
           </div>
         </section>
       </main>

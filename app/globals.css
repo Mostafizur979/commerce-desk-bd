@@ -10,16 +10,39 @@
   --color-mint: #cfe8dd;
   --color-sun: #ffa955;
   --font-sans: var(--font-latin), var(--font-bn), system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Hero, played once: the awning opens, the screens arrive, an order travels from the phone to the desk. */
+  --animate-unroll: unroll 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-arrive: arrive 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-order: order 1.5s cubic-bezier(0.65, 0, 0.25, 1) 0.9s backwards;
+  /* State changes */
+  --animate-wipe: wipe 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-pour: pour 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-settle: settle 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+
+  @keyframes unroll { from { transform: translateY(-100%); } }
+  @keyframes arrive { from { transform: translateY(5rem); } }
+  @keyframes order {
+    0% { transform: translate(68%, 52%); opacity: 0; }
+    25%, 35% { transform: translate(68%, 46%); opacity: 1; }
+  }
+  @keyframes wipe { from { clip-path: inset(0 100% 0 0); } }
+  @keyframes pour { from { clip-path: circle(0 at 20% 0); } to { clip-path: circle(150% at 20% 0); } }
+  @keyframes settle { from { transform: translateY(0.75rem); opacity: 0; } }
 }
 
 html {
+  interpolate-size: allow-keywords;
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
+  scrollbar-color: var(--color-brand) var(--color-paper);
 }
 
 body {
   background: #fff;
   color: var(--color-ink);
+  accent-color: var(--color-brand);
   font-family: var(--font-latin), var(--font-bn), system-ui, sans-serif;
   font-size: 1.125rem;
   line-height: 1.55;
@@ -35,16 +58,96 @@ h2 {
   text-wrap: balance;
 }
 
+::selection {
+  background: var(--color-sun);
+  color: var(--color-deep);
+}
+
 :focus-visible {
   outline: 3px solid var(--color-sun);
   outline-offset: 3px;
 }
 
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 0.625rem;
+    padding: 0.8rem 1.6rem;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, scale 0.15s;
+  }
+  .btn:active {
+    scale: 0.97;
+  }
+  .btn-sun {
+    background: var(--color-sun);
+    color: var(--color-deep);
+  }
+  .btn-sun:hover {
+    background: #ffc286;
+  }
+  .btn-line {
+    border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  }
+  .btn-line:hover {
+    border-color: currentColor;
+  }
+
+  /* Striped shop awning, the same orange as the logo. */
+  .awning {
+    height: 2.75rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 44'%3E%3Cpath d='M0 0h48v20a24 24 0 0 1-48 0z' fill='%23ffa955'/%3E%3Cpath d='M48 0h48v20a24 24 0 0 1-48 0z' fill='%23fff'/%3E%3C/svg%3E") top center / 6rem 100% repeat-x;
+    filter: drop-shadow(0 0.5rem 0.4rem rgb(0 0 0 / 0.25));
+  }
+}
+
+/* FAQ answers slide open where the browser supports it. */
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 0.35s var(--ease-out), content-visibility 0.35s allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+}
+
+/* Three separate jobs slide together into one panel while scrolling. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .join > li {
+      animation: join linear backwards;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+    .join > :first-child {
+      --from: translate(-3.5rem, 1.5rem) rotate(-4deg);
+    }
+    .join > :nth-child(2) {
+      --from: translateY(5rem) rotate(1.5deg);
+    }
+    .join > :last-child {
+      --from: translate(3.5rem, 1rem) rotate(4deg);
+    }
+  }
+}
+@keyframes join {
+  from {
+    transform: var(--from);
+    border-radius: 1rem;
+  }
+}
+
+/* Reduced motion keeps color feedback and drops all movement. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  * {
-    transition: none !important;
+  *,
+  ::details-content {
+    animation: none !important;
+    transition-property: color, background-color, border-color !important;
   }
 }

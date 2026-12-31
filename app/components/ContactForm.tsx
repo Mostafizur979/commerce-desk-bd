@@ -2,7 +2,7 @@
 import type { FormEvent } from "react";
 import { contact, templates } from "../content";
 
-const field = "mt-1.5 block w-full rounded-lg border border-line bg-white px-4 py-3 font-normal text-ink";
+const field = "mt-1.5 block w-full rounded-lg border border-line bg-white px-4 py-3 font-normal text-ink transition-colors hover:border-brand";
 
 /** No server needed: the answers become a WhatsApp message the visitor sends themself. */
 export function ContactForm() {
@@ -21,7 +21,7 @@ export function ContactForm() {
         </select>
       </label>
       <label className="font-semibold">What do you need?<textarea name="needs" required rows={3} placeholder="For example: online store and POS for one shop" className={`${field} placeholder:text-muted`} /></label>
-      <button className="rounded-lg bg-brand px-6 py-3.5 text-lg font-semibold text-white hover:bg-deep">Send on WhatsApp</button>
+      <button className="btn btn-sun text-lg">Send on WhatsApp</button>
     </form>
   );
 }

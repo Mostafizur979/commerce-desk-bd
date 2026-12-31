@@ -40,15 +40,16 @@ export const themes = [
   { id: "dark", title: "Dark", color: "#17191e", img: "/tour/themes/06.webp" },
 ];
 
-export const modules: Item[] = [
-  { id: "pos", title: "Sales and POS", text: "Counter billing by category, variations, discounts, invoices, and PDF or Excel export.", img: "/tour/sales/02.webp", alt: "Invoice list", tour: "sales" },
-  { id: "stock", title: "Products and stock", text: "Categories, sizes and colors, low-stock limits, and a report of stock in, out and in hand.", img: "/tour/products/01.webp", alt: "Product list", tour: "products" },
-  { id: "purchase", title: "Purchases", text: "Supplier invoices with paid and due amounts, notes and attached documents.", img: "/tour/products/10.webp", alt: "Purchase invoices", tour: "products" },
-  { id: "courier", title: "Courier and delivery", text: "Providers, consignment IDs, COD charges, returns and the money still to collect.", img: "/tour/business/10.webp", alt: "Amount each courier owes", tour: "business" },
-  { id: "accounts", title: "Accounts", text: "Cash, bank and mobile accounts, journal vouchers, and payments received from customers.", img: "/tour/business/06.webp", alt: "Cash, bank and mobile accounts", tour: "business" },
-  { id: "customers", title: "Customers", text: "Contact details, addresses and unpaid invoices for everyone who buys from you.", img: "/tour/business/01.webp", alt: "Customer list", tour: "business" },
-  { id: "staff", title: "Staff and access", text: "Employees, departments and designations, with access only to the screens you assign.", img: "/tour/business/13.webp", alt: "Choosing screens for one user", tour: "business" },
-  { id: "website", title: "Website settings", text: "Banners, policy pages, home page products, shipping charges, and visits by page and device.", img: "/tour/settings/08.webp", alt: "Banner settings", tour: "settings" },
+/** Only the areas with a large tile have a screenshot here; the rest link to the tour. */
+export const modules: (Omit<Item, "img" | "alt"> & Partial<Item>)[] = [
+  { id: "pos", title: "Sales and POS", text: "Counter billing by category, variations, discounts, invoices, and PDF or Excel export.", img: "/tour/sales/02.webp", alt: "Invoice list", tour: "sales", icon: "M4 4h16v10H4V4ZM9 14v6M15 14v6M6 20h12M8 8h4M16 8v2" },
+  { id: "stock", title: "Products and stock", text: "Categories, sizes and colors, low-stock limits, and a report of stock in, out and in hand.", tour: "products", icon: "M4 8l8-4 8 4v8l-8 4-8-4V8ZM4 8l8 4 8-4M12 12v8" },
+  { id: "purchase", title: "Purchases", text: "Supplier invoices with paid and due amounts, notes and attached documents.", tour: "products", icon: "M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 8h6M9 12h6" },
+  { id: "courier", title: "Courier and delivery", text: "Providers, consignment IDs, COD charges, returns and the money still to collect.", tour: "business", icon: "M3 6h11v10H3V6ZM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" },
+  { id: "accounts", title: "Accounts", text: "Cash, bank and mobile accounts, journal vouchers, and payments received from customers.", tour: "business", icon: "M4 7h16v12H4V7ZM4 7l11-3v3M15 13h5" },
+  { id: "customers", title: "Customers", text: "Contact details, addresses and unpaid invoices for everyone who buys from you.", tour: "business", icon: "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c0-4 3-7 8-7s8 3 8 7" },
+  { id: "staff", title: "Staff and access", text: "Employees, departments and designations, with access only to the screens you assign.", tour: "business", icon: "M12 3l8 3v6c0 5-3 7-8 9-5-2-8-4-8-9V6l8-3ZM9 12l2 2 4-4" },
+  { id: "website", title: "Website settings", text: "Banners, policy pages, home page products, shipping charges, and visits by page and device.", img: "/tour/settings/08.webp", alt: "Banner settings", tour: "settings", icon: "M3 5h18v14H3V5ZM3 9h18M6 13h5M6 16h8" },
 ];
 
 /** Numbered pins on the POS screenshot; x and y are percentages of the image. */

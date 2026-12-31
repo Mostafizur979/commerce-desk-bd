@@ -1,27 +1,30 @@
 "use client";
 import { useState } from "react";
 import { themes } from "../content";
-import { Screen } from "./Screen";
+import { Stack } from "./Switcher";
 
-export function ThemeSwitcher() {
-  const [active, setActive] = useState(themes[0].id);
+const screens = themes.map((th) => ({ ...th, alt: `The same store in the ${th.title.toLowerCase()} theme` }));
+
+/** The whole section takes the chosen color, darkened so white text stays readable. */
+export function ThemeSwitcher({ children }: { children: React.ReactNode }) {
+  const [active, setActive] = useState("teal");
+  const { color } = themes.find((th) => th.id === active)!;
   return (
-    <div>
-      <div role="group" aria-label="Store color" className="mb-5 flex flex-wrap gap-3">
-        {themes.map((th) => (
-          <button key={th.id} type="button" aria-pressed={th.id === active} onClick={() => setActive(th.id)}
-            className={`flex h-12 items-center gap-2.5 rounded-lg border-2 bg-white pl-2.5 pr-4 font-semibold text-ink ${th.id === active ? "border-sun" : "border-transparent"}`}>
-            <span className="size-6 rounded-md" style={{ background: th.color }} />{th.title}
-          </button>
-        ))}
-      </div>
-      <div className="grid overflow-hidden rounded-xl">
-        {themes.map((th) => (
-          <div key={th.id} aria-hidden={th.id !== active} className={`[grid-area:1/1] transition-opacity duration-500 ${th.id === active ? "" : "opacity-0"}`}>
-            <Screen src={th.img} alt={`The same store in the ${th.title.toLowerCase()} theme`} sizes="(min-width: 1024px) 800px, 100vw" />
+    <section id="themes" className="py-20 text-white transition-colors duration-700 lg:py-28" style={{ backgroundColor: `color-mix(in oklab, ${color} 72%, black)` }}>
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-16 lg:px-8">
+        <div>
+          {children}
+          <div role="group" aria-label="Store color" className="mt-8 grid max-w-sm grid-cols-2 gap-3">
+            {themes.map((th) => (
+              <button key={th.id} type="button" aria-pressed={th.id === active} onClick={() => setActive(th.id)}
+                className={`flex h-13 items-center gap-3 rounded-xl pl-2.5 pr-4 font-semibold transition-colors ${th.id === active ? "bg-white text-ink" : "bg-white/15 hover:bg-white/25"}`}>
+                <span className="size-8 rounded-lg border-2 border-white" style={{ background: th.color }} />{th.title}
+              </button>
+            ))}
           </div>
-        ))}
+        </div>
+        <Stack items={screens} active={active} effect="animate-pour" sizes="(min-width: 1024px) 800px, 100vw" />
       </div>
-    </div>
+    </section>
   );
 }

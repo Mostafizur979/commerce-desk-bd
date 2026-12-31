@@ -2,14 +2,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Item } from "../content";
+import { arrow, Icon, parcel } from "./Icon";
 import { Screen } from "./Screen";
 
-/** All screenshots stay mounted, so switching never flashes. */
-function Stack({ items, active, sizes }: { items: Item[]; active: string; sizes: string }) {
+/** All screenshots stay mounted, and the old one stays visible until the new one has covered it. */
+export function Stack({ items, active, sizes, effect = "animate-wipe" }: { items: Pick<Item, "id" | "img" | "alt">[]; active: string; sizes: string; effect?: string }) {
   return (
-    <div className="grid overflow-hidden rounded-xl border border-line bg-white shadow-[0_24px_60px_-28px_rgb(7_56_45/0.45)]">
+    <div className="isolate grid overflow-hidden rounded-xl bg-white ring-1 ring-ink/10 shadow-[0_24px_50px_-24px_rgb(7_56_45/0.55)]">
       {items.map((item) => (
-        <div key={item.id} aria-hidden={item.id !== active} className={`[grid-area:1/1] transition-opacity duration-300 ${item.id === active ? "" : "opacity-0"}`}>
+        <div key={item.id} aria-hidden={item.id !== active} className={`[grid-area:1/1] ${item.id === active ? `z-10 ${effect}` : "opacity-0 transition-opacity delay-700 duration-0"}`}>
           <Screen src={item.img} alt={item.alt} sizes={sizes} />
         </div>
       ))}
@@ -22,17 +23,15 @@ export function Switcher({ items }: { items: Item[] }) {
   const [active, setActive] = useState(items[0].id);
   const now = items.find((x) => x.id === active)!;
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
-      <ul className="flex gap-2 overflow-x-auto pb-2 lg:block lg:overflow-visible lg:border-t lg:border-line lg:pb-0">
+    <div className="grid items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10">
+      <ul className="flex gap-2 overflow-x-auto p-1 [scrollbar-width:none] max-lg:-mx-5 max-lg:px-5 lg:grid lg:p-0">
         {items.map((item) => {
           const on = item.id === active;
           return (
             <li key={item.id} className="shrink-0">
               <button type="button" aria-pressed={on} onClick={() => setActive(item.id)}
-                className={`flex w-full items-center gap-3.5 rounded-lg border px-3 py-2.5 text-left font-semibold lg:rounded-none lg:border-x-0 lg:border-t-0 lg:py-4 ${on ? "border-brand bg-paper text-brand lg:border-b-ink" : "border-line hover:text-brand"}`}>
-                <span className={`grid size-9 shrink-0 place-items-center rounded-lg ${on ? "bg-brand text-white" : "bg-paper text-brand"}`}>
-                  <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={item.icon} /></svg>
-                </span>
+                className={`flex w-full items-center gap-3 rounded-xl p-2 pr-4 text-left font-semibold transition-colors lg:gap-4 lg:p-3 lg:text-xl ${on ? "bg-deep text-white" : "bg-paper hover:bg-mint"}`}>
+                <span className={`grid size-10 shrink-0 place-items-center rounded-lg transition-colors lg:size-12 ${on ? "bg-sun text-deep" : "bg-white text-brand"}`}><Icon d={item.icon!} className="size-6" /></span>
                 {item.title}
               </button>
             </li>
@@ -40,43 +39,54 @@ export function Switcher({ items }: { items: Item[] }) {
         })}
       </ul>
       <div>
-        <div className="rounded-2xl bg-gradient-to-br from-mint/70 to-sun/25 p-3 sm:p-7"><Stack items={items} active={active} sizes="(min-width: 1280px) 860px, 100vw" /></div>
-        <div className="mt-7 flex flex-col items-start justify-between gap-4 md:flex-row md:gap-12">
-          <div><h3 className="text-2xl font-bold">{now.title} store</h3><p className="mt-1.5 max-w-xl text-muted">{now.text}</p></div>
-          <Link href={`/tour#${now.tour}`} className="shrink-0 border-b-2 border-sun pb-0.5 font-semibold hover:text-brand">See its 14 screens</Link>
+        <div className="rounded-2xl bg-mint p-3 sm:p-7"><Stack items={items} active={active} sizes="(min-width: 1280px) 860px, 100vw" /></div>
+        <div key={now.id} className="mt-6 flex animate-settle flex-col items-start justify-between gap-5 md:flex-row md:items-center md:gap-12">
+          <div><h3 className="text-2xl font-bold">{now.title} store</h3><p className="mt-1 max-w-xl text-muted">{now.text}</p></div>
+          <Link href={`/tour#${now.tour}`} className="btn btn-line shrink-0">See its 14 screens<Icon d={arrow} /></Link>
         </div>
       </div>
     </div>
   );
 }
 
-/** One large card with a strip of thumbnails under it. */
+/** The order moves along a line of steps; the chosen step shows its screenshot. */
 export function Steps({ items }: { items: Item[] }) {
-  const [active, setActive] = useState(items[0].id);
-  const n = items.findIndex((x) => x.id === active);
+  const [n, setN] = useState(0);
+  const done = n / (items.length - 1);
+  const last = done === 1;
   return (
-    <div className="rounded-3xl border border-line bg-white p-3 sm:p-5">
-      <div className="grid items-center gap-7 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-10">
-        <div className="rounded-2xl bg-gradient-to-br from-mint/70 to-sun/25 p-3 sm:p-6"><Stack items={items} active={active} sizes="(min-width: 1280px) 760px, 100vw" /></div>
-        <div aria-live="polite" className="px-2 lg:min-h-64 lg:pr-6">
-          <p className="font-semibold text-brand">Step {n + 1} of {items.length}</p>
-          <h3 className="mt-2 text-3xl font-bold leading-tight">{items[n].title}</h3>
-          <p className="mt-3 text-muted">{items[n].text}</p>
+    <div>
+      <div className="relative">
+        <div aria-hidden className="absolute inset-x-[8.333%] top-[1.375rem] h-1 -translate-y-1/2 rounded-full bg-line">
+          <div className="h-full origin-left rounded-full bg-brand transition-transform duration-700 ease-out" style={{ transform: `scaleX(${done})` }} />
         </div>
-      </div>
-      <ul className="mt-5 flex gap-4 overflow-x-auto border-t border-line px-1 pb-1 pt-5 lg:grid lg:grid-cols-6">
-        {items.map((item, i) => {
-          const on = item.id === active;
-          return (
-            <li key={item.id} className="w-40 shrink-0 lg:w-auto">
-              <button type="button" aria-pressed={on} onClick={() => setActive(item.id)} className="block w-full text-left">
-                <Screen src={item.img} alt="" sizes="190px" className={`rounded-lg border-2 ${on ? "border-brand" : "border-line"}`} />
-                <span className={`mt-2 block text-base font-semibold leading-snug ${on ? "text-brand" : ""}`}>{i + 1}. {item.title}</span>
+        <ol className="relative grid grid-cols-6">
+          {items.map((item, i) => (
+            <li key={item.id}>
+              <button type="button" aria-current={i === n ? "step" : undefined} onClick={() => setN(i)} className="group flex w-full flex-col items-center gap-4 text-center text-base font-semibold leading-snug">
+                <span className={`grid size-11 place-items-center rounded-full border-2 transition-colors duration-300 ${i <= n ? "border-brand bg-brand text-white" : "border-line bg-white group-hover:border-brand"}`}>{i + 1}</span>
+                <span className={`px-2 transition-colors max-lg:sr-only ${i === n ? "text-brand" : "text-muted group-hover:text-ink"}`}>{item.title}</span>
               </button>
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ol>
+        <div aria-hidden className="pointer-events-none absolute inset-x-[8.333%] top-[1.375rem] transition-transform duration-700 ease-out" style={{ transform: `translateX(${done * 100}%)` }}>
+          <span className="absolute grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-sun text-deep shadow-[0_8px_18px_-6px_rgb(7_56_45/0.5)]"><Icon d={parcel} className="size-7" /></span>
+        </div>
+      </div>
+      <div className="mt-10 grid items-center gap-8 lg:mt-14 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-14">
+        <Stack items={items} active={items[n].id} sizes="(min-width: 1280px) 800px, 100vw" />
+        <div>
+          <div aria-live="polite" className="min-h-52 lg:min-h-56">
+            <div key={n} className="animate-settle">
+              <p className="font-semibold text-brand">Step {n + 1} of {items.length}</p>
+              <h3 className="mt-2 text-3xl font-bold leading-tight">{items[n].title}</h3>
+              <p className="mt-3 text-muted">{items[n].text}</p>
+            </div>
+          </div>
+          <button type="button" onClick={() => setN(last ? 0 : n + 1)} className="btn bg-brand text-white hover:bg-deep">{last ? "Start again" : "Next step"}<Icon d={arrow} /></button>
+        </div>
+      </div>
     </div>
   );
 }
