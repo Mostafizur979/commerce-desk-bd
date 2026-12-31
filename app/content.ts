@@ -1,3 +1,5 @@
+import type { IconName } from "./components/Icon";
+
 // All text and contact details of the site live here.
 export const contact = { phone: "+880 1331199931", tel: "+8801331199931", whatsapp: "8801767820520", email: "mostafizur129055@gmail.com" };
 
@@ -14,7 +16,7 @@ export const developer = {
 };
 
 /** `tour` is the group on /tour that shows more of the same. */
-export type Item = { id: string; title: string; text: string; img: string; alt: string; tour?: string; icon?: string };
+export type Item = { id: string; title: string; text: string; img: string; alt: string; tour?: string; icon?: IconName };
 
 export const orderSteps: Item[] = [
   { id: "order", title: "The customer orders", text: "They check out on your store with a phone number and address. Inside and outside Dhaka can have different shipping charges.", img: "/tour/grocery-store/08.webp", alt: "Store checkout with address, order summary and cash on delivery" },
@@ -26,11 +28,11 @@ export const orderSteps: Item[] = [
 ];
 
 export const templates: Item[] = [
-  { id: "gadgets", title: "Gadgets", text: "Big banner, product rows and price filters for phones, laptops and accessories.", img: "/tour/gadget-store/01.webp", alt: "Gadget store home page", tour: "gadget-store", icon: "M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM11 18h2" },
-  { id: "grocery", title: "Grocery", text: "Weights as options, top sellers up front, and a call or WhatsApp button on every product.", img: "/tour/grocery-store/01.webp", alt: "Grocery store home page", tour: "grocery-store", icon: "M4 9h16l-2 11H6L4 9ZM8 9l3-6M16 9l-3-6M10 13v3M14 13v3" },
-  { id: "marketplace", title: "Marketplace", text: "Dense rows for a wide catalogue, with on-sale, best-selling and new products side by side.", img: "/tour/marketplace/01.webp", alt: "Marketplace home page", tour: "marketplace", icon: "M4 10v10h16V10M3 10l2-6h14l2 6H3ZM10 20v-6h4v6" },
-  { id: "clothing", title: "Clothing", text: "Tall photos, shopping by category, and sizes chosen on the product page.", img: "/tour/clothing-store/01.webp", alt: "Clothing store home page", tour: "clothing-store", icon: "M9 3 3 6l2 5 2-1v11h10V10l2 1 2-5-6-3a3 3 0 0 1-6 0Z" },
-  { id: "nursery", title: "Plant nursery", text: "Plant names in Bangla and English, care notes, and a shelf for each category.", img: "/tour/plant-nursery/01.webp", alt: "Plant nursery home page", tour: "plant-nursery", icon: "M12 21v-9M12 12C12 7 9 5 4 5c0 5 3 7 8 7ZM12 15c0-4 3-6 8-6 0 4-3 6-8 6Z" },
+  { id: "gadgets", title: "Gadgets", text: "Big banner, product rows and price filters for phones, laptops and accessories.", img: "/tour/gadget-store/01.webp", alt: "Gadget store home page", tour: "gadget-store", icon: "phone" },
+  { id: "grocery", title: "Grocery", text: "Weights as options, top sellers up front, and a call or WhatsApp button on every product.", img: "/tour/grocery-store/01.webp", alt: "Grocery store home page", tour: "grocery-store", icon: "basket" },
+  { id: "marketplace", title: "Marketplace", text: "Dense rows for a wide catalogue, with on-sale, best-selling and new products side by side.", img: "/tour/marketplace/01.webp", alt: "Marketplace home page", tour: "marketplace", icon: "store" },
+  { id: "clothing", title: "Clothing", text: "Tall photos, shopping by category, and sizes chosen on the product page.", img: "/tour/clothing-store/01.webp", alt: "Clothing store home page", tour: "clothing-store", icon: "shirt" },
+  { id: "nursery", title: "Plant nursery", text: "Plant names in Bangla and English, care notes, and a shelf for each category.", img: "/tour/plant-nursery/01.webp", alt: "Plant nursery home page", tour: "plant-nursery", icon: "leaf" },
 ];
 
 export const themes = [
@@ -40,16 +42,15 @@ export const themes = [
   { id: "dark", title: "Dark", color: "#17191e", img: "/tour/themes/06.webp" },
 ];
 
-/** Only the areas with a large tile have a screenshot here; the rest link to the tour. */
-export const modules: (Omit<Item, "img" | "alt"> & Partial<Item>)[] = [
-  { id: "pos", title: "Sales and POS", text: "Counter billing by category, variations, discounts, invoices, and PDF or Excel export.", img: "/tour/sales/02.webp", alt: "Invoice list", tour: "sales", icon: "M4 4h16v10H4V4ZM9 14v6M15 14v6M6 20h12M8 8h4M16 8v2" },
-  { id: "stock", title: "Products and stock", text: "Categories, sizes and colors, low-stock limits, and a report of stock in, out and in hand.", tour: "products", icon: "M4 8l8-4 8 4v8l-8 4-8-4V8ZM4 8l8 4 8-4M12 12v8" },
-  { id: "purchase", title: "Purchases", text: "Supplier invoices with paid and due amounts, notes and attached documents.", tour: "products", icon: "M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 8h6M9 12h6" },
-  { id: "courier", title: "Courier and delivery", text: "Providers, consignment IDs, COD charges, returns and the money still to collect.", tour: "business", icon: "M3 6h11v10H3V6ZM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" },
-  { id: "accounts", title: "Accounts", text: "Cash, bank and mobile accounts, journal vouchers, and payments received from customers.", tour: "business", icon: "M4 7h16v12H4V7ZM4 7l11-3v3M15 13h5" },
-  { id: "customers", title: "Customers", text: "Contact details, addresses and unpaid invoices for everyone who buys from you.", tour: "business", icon: "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c0-4 3-7 8-7s8 3 8 7" },
-  { id: "staff", title: "Staff and access", text: "Employees, departments and designations, with access only to the screens you assign.", tour: "business", icon: "M12 3l8 3v6c0 5-3 7-8 9-5-2-8-4-8-9V6l8-3ZM9 12l2 2 4-4" },
-  { id: "website", title: "Website settings", text: "Banners, policy pages, home page products, shipping charges, and visits by page and device.", img: "/tour/settings/08.webp", alt: "Banner settings", tour: "settings", icon: "M3 5h18v14H3V5ZM3 9h18M6 13h5M6 16h8" },
+export const modules: Item[] = [
+  { id: "pos", title: "Sales and POS", text: "Counter billing by category, variations, discounts, invoices, and PDF or Excel export.", img: "/tour/sales/02.webp", alt: "Invoice list", tour: "sales", icon: "pos" },
+  { id: "stock", title: "Products and stock", text: "Categories, sizes and colors, low-stock limits, and a report of stock in, out and in hand.", img: "/tour/products/01.webp", alt: "Product list", tour: "products", icon: "parcel" },
+  { id: "purchase", title: "Purchases", text: "Supplier invoices with paid and due amounts, notes and attached documents.", img: "/tour/products/10.webp", alt: "Purchase invoices", tour: "products", icon: "receipt" },
+  { id: "courier", title: "Courier and delivery", text: "Providers, consignment IDs, COD charges, returns and the money still to collect.", img: "/tour/business/10.webp", alt: "Amount each courier owes", tour: "business", icon: "truck" },
+  { id: "accounts", title: "Accounts", text: "Cash, bank and mobile accounts, journal vouchers, and payments received from customers.", img: "/tour/business/06.webp", alt: "Cash, bank and mobile accounts", tour: "business", icon: "wallet" },
+  { id: "customers", title: "Customers", text: "Contact details, addresses and unpaid invoices for everyone who buys from you.", img: "/tour/business/01.webp", alt: "Customer list", tour: "business", icon: "users" },
+  { id: "staff", title: "Staff and access", text: "Employees, departments and designations, with access only to the screens you assign.", img: "/tour/business/13.webp", alt: "Choosing screens for one user", tour: "business", icon: "shield" },
+  { id: "website", title: "Website settings", text: "Banners, policy pages, home page products, shipping charges, and visits by page and device.", img: "/tour/settings/08.webp", alt: "Banner settings", tour: "settings", icon: "portfolio" },
 ];
 
 /** Numbered pins on the POS screenshot; x and y are percentages of the image. */

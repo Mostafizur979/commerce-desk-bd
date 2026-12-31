@@ -1,7 +1,16 @@
-/** One stroke style for every interface icon. */
-export function Icon({ d, className = "size-5" }: { d: string; className?: string }) {
-  return <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>;
-}
+import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa6";
+import { LuArrowLeft, LuArrowRight, LuCheck, LuGlobe, LuLeaf, LuMail, LuMenu, LuMonitor, LuPackage, LuPhone, LuPlus, LuReceipt, LuShieldCheck, LuShirt, LuShoppingBasket, LuSmartphone, LuStore, LuTruck, LuUsers, LuWallet, LuX } from "react-icons/lu";
 
-export const arrow = "M5 12h14M13 6l6 6-6 6";
-export const parcel = "M4 8l8-4 8 4v8l-8 4-8-4V8ZM4 8l8 4 8-4M12 12v8";
+const icons = {
+  github: FaGithub, linkedin: FaLinkedin, whatsapp: FaWhatsapp, portfolio: LuGlobe, mail: LuMail, call: LuPhone,
+  next: LuArrowRight, previous: LuArrowLeft, check: LuCheck, plus: LuPlus, menu: LuMenu, close: LuX,
+  phone: LuSmartphone, basket: LuShoppingBasket, store: LuStore, shirt: LuShirt, leaf: LuLeaf,
+  pos: LuMonitor, parcel: LuPackage, receipt: LuReceipt, truck: LuTruck, wallet: LuWallet, users: LuUsers, shield: LuShieldCheck,
+};
+export type IconName = keyof typeof icons;
+
+/** Icons go by name, so server pages can pass them to client components. */
+export function Icon({ name, className = "size-5" }: { name: IconName; className?: string }) {
+  const Svg = icons[name];
+  return <Svg aria-hidden className={`shrink-0 ${className}`} />;
+}

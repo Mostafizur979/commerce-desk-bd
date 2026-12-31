@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Anek_Bangla, Anek_Latin } from "next/font/google";
+import { Anek_Bangla, Geist } from "next/font/google";
 import "./globals.css";
 
-const latin = Anek_Latin({ variable: "--font-latin", subsets: ["latin"], axes: ["wdth"] });
+const latin = Geist({ variable: "--font-latin", subsets: ["latin"] });
 const bangla = Anek_Bangla({ variable: "--font-bn", subsets: ["bengali"], preload: false });
 
 const title = "Commerce Desk BD: ERP, POS and online store in one system";

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Item } from "../content";
-import { arrow, Icon, parcel } from "./Icon";
+import { Icon } from "./Icon";
 import { Screen } from "./Screen";
 
 /** All screenshots stay mounted, and the old one stays visible until the new one has covered it. */
@@ -24,14 +24,14 @@ export function Switcher({ items }: { items: Item[] }) {
   const now = items.find((x) => x.id === active)!;
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10">
-      <ul className="flex gap-2 overflow-x-auto p-1 [scrollbar-width:none] max-lg:-mx-5 max-lg:px-5 lg:grid lg:p-0">
+      <ul className="flex gap-2 overflow-x-auto p-1 [scrollbar-width:none] max-lg:-mx-5 max-lg:px-5 lg:block lg:border-t lg:border-line lg:p-0">
         {items.map((item) => {
           const on = item.id === active;
           return (
             <li key={item.id} className="shrink-0">
               <button type="button" aria-pressed={on} onClick={() => setActive(item.id)}
-                className={`flex w-full items-center gap-3 rounded-xl p-2 pr-4 text-left font-semibold transition-colors lg:gap-4 lg:p-3 lg:text-xl ${on ? "bg-deep text-white" : "bg-paper hover:bg-mint"}`}>
-                <span className={`grid size-10 shrink-0 place-items-center rounded-lg transition-colors lg:size-12 ${on ? "bg-sun text-deep" : "bg-white text-brand"}`}><Icon d={item.icon!} className="size-6" /></span>
+                className={`relative flex w-full items-center gap-3 rounded-xl border p-2 pr-4 text-left font-medium transition-colors lg:gap-4 lg:rounded-none lg:border-x-0 lg:border-t-0 lg:px-3 lg:py-4 lg:text-lg ${on ? "border-ink bg-paper" : "border-line hover:bg-paper"}`}>
+                <span className={`grid size-10 shrink-0 place-items-center rounded-lg border transition-colors ${on ? "border-sun bg-sun text-deep" : "border-line bg-white text-muted"}`}><Icon name={item.icon!} /></span>
                 {item.title}
               </button>
             </li>
@@ -39,10 +39,10 @@ export function Switcher({ items }: { items: Item[] }) {
         })}
       </ul>
       <div>
-        <div className="rounded-2xl bg-mint p-3 sm:p-7"><Stack items={items} active={active} sizes="(min-width: 1280px) 860px, 100vw" /></div>
+        <div className="rounded-2xl border border-line bg-linear-to-bl from-peach to-stone p-3 sm:p-8"><Stack items={items} active={active} sizes="(min-width: 1280px) 860px, 100vw" /></div>
         <div key={now.id} className="mt-6 flex animate-settle flex-col items-start justify-between gap-5 md:flex-row md:items-center md:gap-12">
-          <div><h3 className="text-2xl font-bold">{now.title} store</h3><p className="mt-1 max-w-xl text-muted">{now.text}</p></div>
-          <Link href={`/tour#${now.tour}`} className="btn btn-line shrink-0">See its 14 screens<Icon d={arrow} /></Link>
+          <div><h3 className="text-2xl font-semibold tracking-tight">{now.title} store</h3><p className="mt-1 max-w-xl text-muted">{now.text}</p></div>
+          <Link href={`/tour#${now.tour}`} className="btn btn-line shrink-0">See its 14 screens<Icon name="next" /></Link>
         </div>
       </div>
     </div>
@@ -71,20 +71,20 @@ export function Steps({ items }: { items: Item[] }) {
           ))}
         </ol>
         <div aria-hidden className="pointer-events-none absolute inset-x-[8.333%] top-[1.375rem] transition-transform duration-700 ease-out" style={{ transform: `translateX(${done * 100}%)` }}>
-          <span className="absolute grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-sun text-deep shadow-[0_8px_18px_-6px_rgb(7_56_45/0.5)]"><Icon d={parcel} className="size-7" /></span>
+          <span className="absolute grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-sun text-deep shadow-[0_8px_18px_-6px_rgb(7_56_45/0.5)]"><Icon name="parcel" className="size-7" /></span>
         </div>
       </div>
-      <div className="mt-10 grid items-center gap-8 lg:mt-14 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-14">
-        <Stack items={items} active={items[n].id} sizes="(min-width: 1280px) 800px, 100vw" />
-        <div>
+      <div className="card mt-10 grid items-center gap-6 p-3 shadow-[0_30px_60px_-40px_rgb(15_42_36/0.45)] sm:p-5 lg:mt-14 lg:grid-cols-[minmax(0,8fr)_minmax(0,5fr)] lg:gap-10">
+        <div className="rounded-xl bg-linear-to-bl from-peach to-stone p-3 sm:p-8"><Stack items={items} active={items[n].id} sizes="(min-width: 1280px) 700px, 100vw" /></div>
+        <div className="p-2 pb-4 lg:pr-8">
           <div aria-live="polite" className="min-h-52 lg:min-h-56">
             <div key={n} className="animate-settle">
               <p className="font-semibold text-brand">Step {n + 1} of {items.length}</p>
-              <h3 className="mt-2 text-3xl font-bold leading-tight">{items[n].title}</h3>
+              <h3 className="mt-2 text-3xl font-semibold leading-tight tracking-tight">{items[n].title}</h3>
               <p className="mt-3 text-muted">{items[n].text}</p>
             </div>
           </div>
-          <button type="button" onClick={() => setN(last ? 0 : n + 1)} className="btn bg-brand text-white hover:bg-deep">{last ? "Start again" : "Next step"}<Icon d={arrow} /></button>
+          <button type="button" onClick={() => setN(last ? 0 : n + 1)} className="btn btn-sun">{last ? "Start again" : "Next step"}<Icon name="next" /></button>
         </div>
       </div>
     </div>

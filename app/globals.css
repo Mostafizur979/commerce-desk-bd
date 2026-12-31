@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #f3f7f4;
+  --color-paper: #f9f8f5;
+  --color-stone: #f1f0ea;
+  --color-peach: #fdebd8;
   --color-ink: #0f2a24;
-  --color-muted: #4b625b;
-  --color-line: #d5e0da;
+  --color-muted: #4b5f59;
+  --color-line: #e6e3da;
   --color-brand: #0a6b53;
   --color-deep: #07382d;
   --color-mint: #cfe8dd;
@@ -12,21 +14,18 @@
   --font-sans: var(--font-latin), var(--font-bn), system-ui, sans-serif;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Hero, played once: the awning opens, the screens arrive, an order travels from the phone to the desk. */
-  --animate-unroll: unroll 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  /* Hero, played once: the screens arrive, an order lands on the desk, the receipt prints. */
   --animate-arrive: arrive 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  --animate-order: order 1.5s cubic-bezier(0.65, 0, 0.25, 1) 0.9s backwards;
+  --animate-pop: pop 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-print: print 1.3s steps(9) 1.5s backwards;
   /* State changes */
   --animate-wipe: wipe 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   --animate-pour: pour 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   --animate-settle: settle 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 
-  @keyframes unroll { from { transform: translateY(-100%); } }
   @keyframes arrive { from { transform: translateY(5rem); } }
-  @keyframes order {
-    0% { transform: translate(68%, 52%); opacity: 0; }
-    25%, 35% { transform: translate(68%, 46%); opacity: 1; }
-  }
+  @keyframes pop { from { transform: translateY(1.5rem) scale(0.94); opacity: 0; } }
+  @keyframes print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
   @keyframes wipe { from { clip-path: inset(0 100% 0 0); } }
   @keyframes pour { from { clip-path: circle(0 at 20% 0); } to { clip-path: circle(150% at 20% 0); } }
   @keyframes settle { from { transform: translateY(0.75rem); opacity: 0; } }
@@ -40,21 +39,20 @@ html {
 }
 
 body {
-  background: #fff;
+  background: var(--color-paper);
   color: var(--color-ink);
   accent-color: var(--color-brand);
   font-family: var(--font-latin), var(--font-bn), system-ui, sans-serif;
-  font-size: 1.125rem;
-  line-height: 1.55;
+  font-size: 1.0625rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2 {
-  font-stretch: 112%;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
   text-wrap: balance;
 }
 
@@ -77,6 +75,7 @@ h2 {
     border-radius: 0.625rem;
     padding: 0.8rem 1.6rem;
     font-weight: 600;
+    white-space: nowrap;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s, scale 0.15s;
   }
   .btn:active {
@@ -85,22 +84,67 @@ h2 {
   .btn-sun {
     background: var(--color-sun);
     color: var(--color-deep);
+    box-shadow: 0 10px 22px -10px rgb(225 120 30 / 0.65);
   }
   .btn-sun:hover {
     background: #ffc286;
   }
   .btn-line {
-    border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+    border: 1px solid var(--color-line);
+    background: #fff;
+    color: var(--color-ink);
+    box-shadow: 0 2px 6px -2px rgb(15 42 36 / 0.12);
   }
   .btn-line:hover {
-    border-color: currentColor;
+    border-color: var(--color-ink);
+  }
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: #fff;
   }
 
-  /* Striped shop awning, the same orange as the logo. */
-  .awning {
-    height: 2.75rem;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 44'%3E%3Cpath d='M0 0h48v20a24 24 0 0 1-48 0z' fill='%23ffa955'/%3E%3Cpath d='M48 0h48v20a24 24 0 0 1-48 0z' fill='%23fff'/%3E%3C/svg%3E") top center / 6rem 100% repeat-x;
-    filter: drop-shadow(0 0.5rem 0.4rem rgb(0 0 0 / 0.25));
+  /* Faint ruled paper behind the hero and the contact form, fading out at the edges. */
+  .ruled {
+    position: relative;
+    isolation: isolate;
+    background: radial-gradient(50rem 34rem at 78% 30%, var(--color-peach), transparent);
+  }
+  .ruled::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 4rem 4rem;
+    mask-image: radial-gradient(60% 70% at 70% 40%, rgb(0 0 0 / 0.7), transparent);
+  }
+
+  /* Torn lower edge of the printed receipt. */
+  .receipt {
+    padding-bottom: 1.25rem;
+    background: #fff;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 0.75rem 51% repeat-x, linear-gradient(#000 0 0) top / 100% 51% no-repeat;
+  }
+
+  /* A dot travels from one job to the next. */
+  .flow {
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(90deg, #b9b5a8 50%, transparent 0) center / 0.5rem 1px repeat-x;
+  }
+  .flow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, var(--color-sun) 0.25rem, transparent 0.3rem) left center / 0.6rem 0.6rem no-repeat;
+    animation: flow 2.4s ease-in-out infinite;
+  }
+}
+@keyframes flow {
+  to {
+    background-position: right center;
   }
 }
 
@@ -114,29 +158,32 @@ details[open]::details-content {
   block-size: auto;
 }
 
-/* Three separate jobs slide together into one panel while scrolling. */
+/* Scroll-linked motion, only where supported; otherwise everything is simply in place. */
 @supports (animation-timeline: view()) {
-  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-    .join > li {
-      animation: join linear backwards;
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear backwards;
       animation-timeline: view();
-      animation-range: entry 20% cover 45%;
+      animation-range: entry 0% entry 90%;
     }
-    .join > :first-child {
-      --from: translate(-3.5rem, 1.5rem) rotate(-4deg);
-    }
-    .join > :nth-child(2) {
-      --from: translateY(5rem) rotate(1.5deg);
-    }
-    .join > :last-child {
-      --from: translate(3.5rem, 1rem) rotate(4deg);
+    /* The counter screen leans back, then stands up as it reaches the middle. */
+    .stand {
+      transform-origin: 50% 100%;
+      animation: stand linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
     }
   }
 }
-@keyframes join {
+@keyframes reveal {
   from {
-    transform: var(--from);
-    border-radius: 1rem;
+    transform: translateY(2rem);
+    opacity: 0.2;
+  }
+}
+@keyframes stand {
+  from {
+    transform: perspective(1400px) rotateX(24deg) scale(0.92);
   }
 }
 
@@ -146,6 +193,7 @@ details[open]::details-content {
     scroll-behavior: auto;
   }
   *,
+  ::before,
   ::details-content {
     animation: none !important;
     transition-property: color, background-color, border-color !important;
